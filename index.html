@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.6畅玩仿官 - 中州论 · 玩法导航</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f1115;
+            --card-bg: #1a1d25;
+            --border-color: #2e3242;
+            --primary: #f0c040;
+            --text-main: #e8e8e8;
+            --text-secondary: #a0a0b0;
+            --sidebar-width: 220px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* 侧边栏 */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: #14171f;
+            border-right: 1px solid var(--border-color);
+            padding: 20px 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 10;
+        }
+
+        .sidebar-logo {
+            text-align: center;
+            padding: 0 20px 20px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-logo h2 {
+            font-size: 20px;
+            color: var(--primary);
+        }
+
+        .sidebar-logo .tag {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            padding: 10px 20px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: 0.25s;
+            border-radius: 6px;
+            margin: 2px 10px;
+        }
+
+        .sidebar-menu li:hover,
+        .sidebar-menu li.active {
+            background: #1e2330;
+            color: var(--primary);
+            transform: translateX(2px);
+        }
+
+        .sidebar-menu li i {
+            width: 24px;
+            margin-right: 8px;
+        }
+
+        /* 主内容 */
+        .main {
+            margin-left: var(--sidebar-width);
+            width: 100%;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 25px;
+            animation: fadeIn 0.6s;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .header .tag {
+            display: inline-block;
+            background: #2a2e3c;
+            color: var(--primary);
+            font-size: 14px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-top: 5px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        /* 卡片 */
+        .card-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.35s ease;
+            display: block;
+            position: relative;
+        }
+
+        .card-item.hide {
+            display: none;
+        }
+
+        .card-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+            border-color: var(--primary);
+        }
+
+        .card-header {
+            padding: 20px;
+            transition: 0.2s;
+        }
+
+        .card-header .icon {
+            font-size: 22px;
+            color: var(--primary);
+            margin-bottom: 10px;
+            transition: 0.2s;
+        }
+
+        .card-item:hover .icon {
+            transform: scale(1.1);
+        }
+
+        .card-header h3 {
+            font-size: 17px;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .card-header p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* 默认展开详情和图片 */
+        .card-detail {
+            max-height: unset;
+            overflow: visible;
+            padding: 20px;
+            background: #222833;
+            border-top: 1px solid var(--border-color);
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .card-img-wrap {
+            max-height: unset;
+            overflow: visible;
+            background: #1e2430;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .card-img-wrap img {
+            width: 100%;
+            display: block;
+            padding: 10px;
+            border-radius: 14px;
+            cursor: zoom-in;
+            transition: transform 0.2s;
+        }
+
+        .card-img-wrap img:hover {
+            transform: scale(1.02);
+        }
+
+        .card-detail strong {
+            color: var(--primary);
+        }
+
+        /* 新手指引 */
+        .guide-box {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #1f2330, #171a24);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 10px;
+            animation: fadeIn 0.6s;
+        }
+
+        .guide-box h2 {
+            color: var(--primary);
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .guide-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .guide-box ul li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 8px;
+            font-size: 14.5px;
+            color: var(--text-secondary);
+        }
+
+        .guide-box ul li::before {
+            content: "✔";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-size: 13px;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 13px;
+            color: #666;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* 弹窗大图 */
+        .img-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+        }
+
+        .img-modal.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .img-modal img {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 10px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .img-modal.show img {
+            transform: scale(1);
+        }
+
+        .img-modal .close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 30px;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .img-modal .close:hover {
+            color: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                display: none;
+            }
+            .main {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 弹窗大图 -->
+<div class="img-modal" id="imgModal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img id="modalImg" src="">
+</div>
+
+<div class="layout">
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <h2><i class="fa-solid fa-dragon"></i> 中州论道</h2>
+            <div class="tag">1.6畅玩仿官</div>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="active" data-filter="all"><i class="fa-solid fa-house"></i> 全部系统</li>
+            <li data-filter="trade"><i class="fa-solid fa-store"></i> 交易货币</li>
+            <li data-filter="equip"><i class="fa-solid fa-hammer"></i> 装备养成</li>
+            <li data-filter="pet"><i class="fa-solid fa-paw"></i> 宠物养成</li>
+            <li data-filter="activity"><i class="fa-solid fa-gift"></i> 活动福利</li>
+            <li data-filter="special"><i class="fa-solid fa-capsules"></i> 特色玩法</li>
+        </ul>
+    </aside>
+
+    <main class="main">
+        <div class="container">
+            <div class="header">
+                <h1>1.6畅玩仿官 · 中州论道</h1>
+                <div class="tag">独家银元宝摆摊交易系统 · 仿官特色玩法</div>
+            </div>
+
+            <div class="guide-box">
+                <h2><i class="fa-solid fa-compass"></i> 新手指引</h2>
+                <ul>
+                    <li>新人上线10级，打开论道升级大礼包穿戴新手过渡装备</li>
+                    <li>完成新手任务，拜入师门，一路做完主线任务升级</li>
+                    <li>后续与官一致，20级除暴、50级仙人等</li>
+                    <li>初步开放89级，后续逐步开放，试道1-139均可参加</li>
+                    <li>达到等级及时领取路费，超过10级奖励失效不补</li>
+                </ul>
+            </div>
+
+            <div class="grid">
+                <!-- 1 -->
+                <div class="card-item" data-cat="trade">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-store"></i></div>
+                        <h3>道行商店系统</h3>
+                        <p>使用道行或相关道具兑换专属奖励。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>用道行兑换稀有道具、坐骑碎片、外观材料，长期养成核心渠道。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://img.cdn1.vip/i/6a11c03b720c9_1779548219.webp" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 2 -->
+                <div class="card-item" data-cat="equip">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-hammer"></i></div>
+                        <h3>装备精炼系统</h3>
+                        <p>提升基础属性与特殊词条。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>精炼石+银元宝提升攻防，高级精炼解锁隐藏词条。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/2/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 3 -->
+                <div class="card-item" data-cat="equip">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-gem"></i></div>
+                        <h3>首饰强化系统</h3>
+                        <p>提升抗性与输出，后期必做。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>戒指、项链、手镯强化，提升法伤/物伤/抗性。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/3/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 4 -->
+                <div class="card-item" data-cat="trade">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-coins"></i></div>
+                        <h3>泡点奖励</h3>
+                        <p>每10分钟1000银元宝，一线双倍。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>全天在线挂机可领，一线天上集市摆摊双倍。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/4/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 5 -->
+                <div class="card-item" data-cat="trade">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-box-open"></i></div>
+                        <h3>随身货栈系统</h3>
+                        <p>右下角快速购买基础道具。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>游戏币消费，药品、材料随时购买。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/5/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 6 -->
+                <div class="card-item" data-cat="pet">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-paw"></i></div>
+                        <h3>宠物回收系统</h3>
+                        <p>天墉城灵兽真人回收换资源。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>绑定/限时/参战/乘骑不可回收，其他可换丹。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/6/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 7 -->
+                <div class="card-item" data-cat="activity">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-bolt"></i></div>
+                        <h3>燃眉之急活动</h3>
+                        <p>每日产出紫帝晶。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>天墉城五行竞猜使处每日10枚紫帝晶。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/7/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 8 -->
+                <div class="card-item" data-cat="special">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-people-arrows"></i></div>
+                        <h3>门派转换活动</h3>
+                        <p>逍遥仙处一键转换门派。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>武器、技能自动转换，无需重练。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/8/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 9 -->
+                <div class="card-item" data-cat="special">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-palette"></i></div>
+                        <h3>坐姿染色活动</h3>
+                        <p>凤仙花染色外观。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>妙妙仙子处染色，每次消耗5朵凤仙花。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/9/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 10 -->
+                <div class="card-item" data-cat="activity">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-layer-group"></i></div>
+                        <h3>千层塔活动</h3>
+                        <p>爬塔拿奖励。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>通天塔突破后找北斗星使领材料、元宝。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/10/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 11 -->
+                <div class="card-item" data-cat="activity">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-gift"></i></div>
+                        <h3>南极抽奖活动</h3>
+                        <p>南极点兑换奖励。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>10点可大额抽奖，奖励更优。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/11/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 12 -->
+                <div class="card-item" data-cat="activity">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <h3>累充奖励活动</h3>
+                        <p>助力BOSS掉落累充点。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>累计点数领取对应档位奖励。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/12/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 13 -->
+                <div class="card-item" data-cat="special">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-star"></i></div>
+                        <h3>助力会员活动</h3>
+                        <p>会员地图+每周元宝。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>会员可进专属地图，掉落累充材料，每周66W银元宝。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/13/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 14 -->
+                <div class="card-item" data-cat="special">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-recycle"></i></div>
+                        <h3>六道轮回活动</h3>
+                        <p>银元宝开启属性。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>完成条件获得属性，可刷新。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/14/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 15 -->
+                <div class="card-item" data-cat="pet">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-book-open"></i></div>
+                        <h3>异兽图鉴活动</h3>
+                        <p>提交宠物图鉴得属性。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>变异、神兽、元灵、仙元、御灵图鉴激活。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/15/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 16 -->
+                <div class="card-item" data-cat="special">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-scroll"></i></div>
+                        <h3>浮生录活动</h3>
+                        <p>化身激活属性。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>激活度100%可获得大量属性。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/16/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 17 -->
+                <div class="card-item" data-cat="pet">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-dove"></i></div>
+                        <h3>宠物召唤活动</h3>
+                        <p>珠类道具召唤宠物。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>变异/神兽/元灵/仙元/御灵珠进行召唤。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/17/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 18 -->
+                <div class="card-item" data-cat="equip">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <h3>配饰洗炼活动</h3>
+                        <p>洗炼道尊提升配饰属性。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>随机获得强力词条，战力大幅提升。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/18/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 19 -->
+                <div class="card-item" data-cat="equip">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-flask"></i></div>
+                        <h3>百炼合成系统</h3>
+                        <p>材料合成高级道具。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>百炼装备、坐骑材料等合成。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/19/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 20 -->
+                <div class="card-item" data-cat="activity">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-calendar-check"></i></div>
+                        <h3>活跃奖励活动</h3>
+                        <p>活跃度领银元宝。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>60~300活跃度可领5万~30万银元宝。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/20/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 21 -->
+                <div class="card-item" data-cat="activity">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-calendar-day"></i></div>
+                        <h3>每日签到活动</h3>
+                        <p>每日奖励。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>元宝、材料、稀有道具随机发放。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/21/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 22 -->
+                <div class="card-item" data-cat="special">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-capsules"></i></div>
+                        <h3>熔炼仙丹活动</h3>
+                        <p>银元宝熔炼。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>每次2000银元宝，随机材料/道具。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/22/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 23 -->
+                <div class="card-item" data-cat="pet">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-repeat"></i></div>
+                        <h3>宠物转生活动</h3>
+                        <p>成长大幅提升。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>高阶养成，成长上限提升。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/23/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 24 -->
+                <div class="card-item" data-cat="pet">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-arrow-up-from-bracket"></i></div>
+                        <h3>宠物强化系统</h3>
+                        <p>提升成长与资质。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>宠物攻击、血量、速度全面强化。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/24/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 25 -->
+                <div class="card-item" data-cat="activity">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-skull-crossbones"></i></div>
+                        <h3>怪物攻城BOSS</h3>
+                        <p>定时世界BOSS。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>击杀掉落元宝、稀有材料、装备。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/25/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 26 -->
+                <div class="card-item" data-cat="special">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-crystal-ball"></i></div>
+                        <h3>天机神算</h3>
+                        <p>占卜运势。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>每日占卜，随机buff或奖励。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/26/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 27 -->
+                <div class="card-item" data-cat="pet">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-hat-wizard"></i></div>
+                        <h3>精怪召唤</h3>
+                        <p>召唤协助宠物。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>消耗道具召唤精怪，协助战斗。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/27/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 28 -->
+                <div class="card-item" data-cat="trade">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-shop"></i></div>
+                        <h3>奇宝斋活动</h3>
+                        <p>奇宝点兑换。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>CDK/奇宝斋售卖获得奇宝点兑换稀有。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/28/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 29 -->
+                <div class="card-item" data-cat="equip">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                        <h3>装备改造拆卸活动</h3>
+                        <p>装备自由改造/拆卸。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>失败保护、材料返还。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/29/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 30 -->
+                <div class="card-item" data-cat="equip">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-fire"></i></div>
+                        <h3>装备精炼活动</h3>
+                        <p>再强调精炼玩法。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>高阶精炼、高级词条获取。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/30/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 31 -->
+                <div class="card-item" data-cat="equip">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-magnet"></i></div>
+                        <h3>奇珍异宝分解活动</h3>
+                        <p>分解拿材料。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>多余稀有分解返还材料。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/31/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 32 -->
+                <div class="card-item" data-cat="equip">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                        <h3>装备超级进化活动</h3>
+                        <p>提升品质上限。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>突破等级上限，提升成长空间。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/32/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 33 -->
+                <div class="card-item" data-cat="special">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-robot"></i></div>
+                        <h3>智能怪物攻城AI调控</h3>
+                        <p>难度智能调节。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>随服务器人数动态调整难度。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/33/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 34 -->
+                <div class="card-item" data-cat="special">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-child"></i></div>
+                        <h3>开放娃娃副门派</h3>
+                        <p>娃娃第二门派。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>主门派+介绍信随机副门派，可遗忘重拜。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/34/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+                <!-- 35 -->
+                <div class="card-item" data-cat="special">
+                    <div class="card-header">
+                        <div class="icon"><i class="fa-solid fa-potion"></i></div>
+                        <h3>独家属性药剂</h3>
+                        <p>永久/限时属性。</p>
+                    </div>
+                    <div class="card-detail">
+                        <strong>说明：</strong><br>药剂永久、果实限时，提升战力。
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="https://picsum.photos/seed/35/800/450" onclick="openModal(this.src)" alt="截图">
+                    </div>
+                </div>
+
+            </div>
+            <div class="footer">1.6畅玩仿官 · 中州论道 · 玩法导航网页</div>
+        </div>
+    </main>
+</div>
+
+<script>
+// 图片弹窗
+function openModal(src) {
+    const modal = document.getElementById('imgModal');
+    const modalImg = document.getElementById('modalImg');
+    modalImg.src = src;
+    modal.classList.add('show');
+}
+
+function closeModal() {
+    document.getElementById('imgModal').classList.remove('show');
+}
+
+document.getElementById('imgModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+});
+
+// 左侧导航过滤
+document.querySelectorAll('.sidebar-menu li').forEach(li => {
+    li.addEventListener('click', () => {
+        document.querySelectorAll('.sidebar-menu li').forEach(x => x.classList.remove('active'));
+        li.classList.add('active');
+        const filter = li.getAttribute('data-filter');
+        document.querySelectorAll('.card-item').forEach(card => {
+            if (filter === 'all' || card.getAttribute('data-cat') === filter) {
+                card.classList.remove('hide');
+            } else {
+                card.classList.add('hide');
+            }
+        });
+    });
+});
+</script>
+
+</body>
+</html>
